@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFEGUARD - Sécurité Intelligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #2a2a2a;
+            line-height: 1.6;
+            background: #f5f1e8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #e8dcc8 0%, #f0e6d8 100%);
+            padding: 100px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.2) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            color: #2a3a5a;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-tagline {
+            font-size: 1.3em;
+            color: #6a6a6a;
+            margin-bottom: 60px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .product-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0 0;
+            flex-wrap: wrap;
+        }
+
+        .product-showcase img {
+            width: 320px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+
+        .product-showcase img:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .intro-section {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-text p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            color: #5a5a5a;
+            margin-bottom: 20px;
+        }
+
+        .intro-text p:first-child {
+            font-weight: 600;
+            color: #2a3a5a;
+            font-size: 1.3em;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f1e8 100%);
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 2px solid #e8dcc8;
+        }
+
+        .logo-container img {
+            width: 220px;
+            height: auto;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+        }
+
+        .features-section {
+            background: linear-gradient(135deg, #d4c4a8 0%, #c9b896 100%);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .feature-column h3 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #2a3a5a;
+        }
+
+        .feature-column ul {
+            list-style: none;
+        }
+
+        .feature-column li {
+            font-size: 1em;
+            line-height: 2;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-weight: 400;
+            color: #3a3a3a;
+        }
+
+        .feature-column li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #2a3a5a;
+        }
+
+        .functionalities {
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .functionalities h2 {
+            font-size: 2.5em;
+            color: #2a3a5a;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .func-list {
+            list-style: none;
+            margin-bottom: 60px;
+            font-size: 1.1em;
+            color: #5a5a5a;
+        }
+
+        .func-list li {
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .func-devices {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .func-devices img {
+            width: 280px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+            border: 2px solid #e8dcc8;
+        }
+
+        .func-devices img:hover {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .objectives-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f1e8 100%);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 2px solid #e8dcc8;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .objective-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: #2a3a5a;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .objective-box ul {
+            list-style: none;
+        }
+
+        .objective-box li {
+            font-size: 1em;
+            line-height: 2;
+            color: #5a5a5a;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .offers-section {
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .offers-section h2 {
+            font-size: 2.8em;
+            color: #2a3a5a;
+            margin-bottom: 60px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .offer-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #e8dcc8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #d4c4a8 0%, #c9b896 100%);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .offer-image {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
+
+        .offer-title {
+            font-size: 1.3em;
+            color: #2a3a5a;
+            margin: 20px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .offer-price {
+            font-size: 2em;
+            color: #8a7a5a;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+
+        .offer-features {
+            text-align: left;
+            font-size: 0.95em;
+            color: #5a5a5a;
+            line-height: 2;
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .offer-features li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .offer-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8a7a5a;
+            font-weight: bold;
+        }
+
+        .payment-section {
+            background: linear-gradient(135deg, #2a3a5a 0%, #1a2a4a 100%);
+            border-radius: 20px;
+            padding: 60px;
+            margin: 80px 0;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .payment-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .payment-method {
+            text-align: center;
+            background: rgba(232, 220, 200, 0.15);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(232, 220, 200, 0.3);
+        }
+
+        .payment-method h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .payment-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(232, 220, 200, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            backdrop-filter: blur(5px);
+        }
+
+        .payment-details {
+            font-size: 1em;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .footer {
+            background: #2a3a5a;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(232, 220, 200, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid rgba(232, 220, 200, 0.3);
+        }
+
+        .social-icon:hover {
+            background: rgba(232, 220, 200, 0.3);
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 968px) {
+            .intro-section, .features-grid, .objectives-grid, .payment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-showcase img {
+                width: 260px;
+            }
+
+            .func-devices img {
+                width: 220px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+                letter-spacing: 6px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>SAFEGUARD</h1>
+            <p class="hero-tagline">Solutions de Sécurité Intelligentes et Innovantes</p>
+            
+            <div class="product-showcase">
+                <img src="1.jpeg" alt="SAFEGUARD Premium Security Safe">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="intro-section">
+            <div class="intro-text">
+                <p>SAFEGUARD révolutionne la sécurité domestique et professionnelle.</p>
+                <p>Notre gamme de coffres-forts intelligents combine une technologie de pointe avec un design sophistiqué pour offrir une protection maximale de vos biens les plus précieux. Grâce à des systèmes d'accès biométriques avancés et une connectivité intelligente, nous garantissons une tranquillité d'esprit absolue.</p>
+            </div>
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="SAFEGUARD Logo">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="features-section">
+            <div class="features-grid">
+                <div class="feature-column">
+                    <h3>Notre Engagement</h3>
+                    <ul>
+                        <li>Qualité professionnelle à prix compétitifs</li>
+                        <li>Solutions adaptées aux particuliers et entreprises</li>
+                        <li>Innovation technologique continue</li>
+                        <li>Service client d'excellence</li>
+                    </ul>
+                </div>
+                <div class="feature-column">
+                    <h3>Avantages Clés</h3>
+                    <ul>
+                        <li>Contrôle d'accès biométrique et numérique</li>
+                        <li>Sécurité renforcée avec alertes instantanées</li>
+                        <li>Interface intuitive et moderne</li>
+                        <li>Installation rapide et professionnelle</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="functionalities">
+            <h2>Fonctionnalités Avancées</h2>
+            <ul class="func-list">
+                <li>Système d'ouverture multi-authentification</li>
+                <li>Gestion des accès personnalisés</li>
+                <li>Notifications en temps réel</li>
+                <li>Surveillance électronique 24/7</li>
+                <li>Construction blindée haute résistance</li>
+            </ul>
+            
+            <div class="func-devices">
+                <img src="2.jpeg" alt="SAFEGUARD Advanced Model">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="objectives-section">
+            <div class="objectives-grid">
+                <div class="objective-box">
+                    <h3>Notre Mission</h3>
+                    <ul>
+                        <li>• Protection maximale de vos biens précieux</li>
+                        <li>• Sécurité intelligente et fiable</li>
+                        <li>• Technologie accessible et intuitive</li>
+                        <li>• Tranquillité d'esprit garantie</li>
+                    </ul>
+                </div>
+                <div class="objective-box">
+                    <h3>Design Premium</h3>
+                    <ul>
+                        <li>• Esthétique moderne et élégante</li>
+                        <li>• Finitions professionnelles de luxe</li>
+                        <li>• Options de personnalisation multiples</li>
+                        <li>• Intégration harmonieuse dans tout intérieur</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="offers-section">
+            <h2>Nos Offres</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <img class="offer-image" src="3.jpeg" alt="Pack Essentiel">
+                    <div class="offer-title">Pack Essentiel</div>
+                    <div class="offer-price">3500 DHS</div>
+                    <ul class="offer-features">
+                        <li>Coffre intelligent haute sécurité</li>
+                        <li>Accès numérique et biométrique</li>
+                        <li>Design moderne et élégant</li>
+                        <li>Garantie constructeur 2 ans</li>
+                    </ul>
+                </div>
+                
+                <div class="offer-card">
+                    <img class="offer-image" src="1.jpeg" alt="Pack Premium">
+                    <div class="offer-title">Pack Premium</div>
+                    <div class="offer-price">12600 DHS</div>
+                    <ul class="offer-features">
+                        <li>Capacité de stockage supérieure</li>
+                        <li>Alertes en temps réel sur smartphone</li>
+                        <li>Installation professionnelle incluse</li>
+                        <li>Options de personnalisation avancées</li>
+                    </ul>
+                </div>
+                
+                <div class="offer-card">
+                    <img class="offer-image" src="2.jpeg" alt="Pack Elite">
+                    <div class="offer-title">Pack Élite</div>
+                    <div class="offer-price">7 000 DHS</div>
+                    <ul class="offer-features">
+                        <li>Technologie biométrique avancée</li>
+                        <li>Système anti-effraction militaire</li>
+                        <li>Connectivité intelligente complète</li>
+                        <li>Design sur mesure personnalisé</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="payment-section">
+            <h2>Paiement & Livraison</h2>
+            <div class="payment-grid">
+                <div class="payment-method">
+                    <h3>Paiement Sécurisé</h3>
+                    <div class="payment-icon">💳</div>
+                    <div class="payment-details">
+                        <p>Carte bancaire en ligne sécurisée</p>
+                        <p>Paiement à la livraison disponible</p>
+                        <p>Transaction cryptée SSL</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>Livraison Premium</h3>
+                    <div class="payment-icon">📦</div>
+                    <div class="payment-details">
+                        <p>Livraison rapide sous 48-72h</p>
+                        <p>Installation professionnelle offerte</p>
+                        <p>Suivi en temps réel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-title">Suivez-nous</div>
+        <div class="social-icons">
+            <div class="social-icon">f</div>
+            <div class="social-icon">📷</div>
+            <div class="social-icon">▶</div>
+        </div>
+    </div>
+</body>
+</html>
